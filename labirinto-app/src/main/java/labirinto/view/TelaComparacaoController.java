@@ -77,7 +77,8 @@ public class TelaComparacaoController {
 
                // Preenche a tabela
         tabelaComparacao.setItems(FXCollections.observableArrayList(
-            new LinhaComparacao("BFS (Busca em Largura)", 
+            new LinhaComparacao("BFS (Busca em Largura)"
+                + (resBfs.isLimiteNosAtingido() ? " – parcial" : ""),
                 resBfs.getNosVisitados(), 
                 resBfs.getTamanhoCaminho(), 
                 "Sim",
@@ -146,7 +147,11 @@ public class TelaComparacaoController {
             "(V = número de células). DFS e A* crescem de forma quase linear.\n\n" +
             "* A BFS deste simulador enumera todos os caminhos ótimos e por isso " +
             "cresce de forma exponencial. Uma BFS comum, que só acha o menor " +
-            "caminho, seria O(V)."
+            "caminho, seria O(V).\n\n" +
+            "• BFS \"parcial\":\n" +
+            "A BFS foi interrompida ao atingir o limite de " +
+            String.format("%,d", BuscaLargura.LIMITE_NOS) +
+            " nós visitados; seus valores não representam a busca completa."
         );
         texto.setWrapText(true);
         texto.setPrefWidth(560);

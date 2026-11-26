@@ -21,43 +21,62 @@ public class ResultadoBusca {
     private final int nosVisitados;
     private final int tamanhoCaminho;
     private final List<String> log;
+    private final boolean limiteNosAtingido;  // true = a busca foi interrompida pelo teto de nós
 
 
-    public ResultadoBusca(boolean encontrou,
-                          List<No> caminho,
-                          List<List<No>> caminhosOtimos,
-                          int totalCaminhosOtimos,
-                          No raiz,
-                          int nosVisitados,
-                          List<String> log) {
-        this(encontrou, caminho, caminhosOtimos, totalCaminhosOtimos, false,
-             raiz, nosVisitados, log);
-    }
+// A (7 parâmetros) — usado pela DFS e pelo A*
+public ResultadoBusca(boolean encontrou,
+                      List<No> caminho,
+                      List<List<No>> caminhosOtimos,
+                      int totalCaminhosOtimos,
+                      No raiz,
+                      int nosVisitados,
+                      List<String> log) {
+    this(encontrou, caminho, caminhosOtimos, totalCaminhosOtimos, false,
+         raiz, nosVisitados, log);
+}
 
-    public ResultadoBusca(boolean encontrou,
-                          List<No> caminho,
-                          List<List<No>> caminhosOtimos,
-                          int totalCaminhosOtimos,
-                          boolean totalTruncado,
-                          No raiz,
-                          int nosVisitados,
-                          List<String> log) {
-        this.encontrou = encontrou;
-        this.caminho = caminho == null ? Collections.emptyList() : List.copyOf(caminho);
-        this.caminhosOtimos = caminhosOtimos == null
-            ? Collections.emptyList()
-            : List.copyOf(caminhosOtimos);
-        this.totalCaminhosOtimos = totalCaminhosOtimos;
-        this.totalTruncado = totalTruncado;
-        this.raiz = raiz;
-        this.nosVisitados = nosVisitados;
-        this.tamanhoCaminho = this.caminho.isEmpty() ? 0 : this.caminho.size() - 1;
-        this.log = log == null ? Collections.emptyList() : List.copyOf(log);
-    }
+// B (8 parâmetros) — usado pela BFS hoje; só repassa para o C
+public ResultadoBusca(boolean encontrou,
+                      List<No> caminho,
+                      List<List<No>> caminhosOtimos,
+                      int totalCaminhosOtimos,
+                      boolean totalTruncado,
+                      No raiz,
+                      int nosVisitados,
+                      List<String> log) {
+    this(encontrou, caminho, caminhosOtimos, totalCaminhosOtimos, totalTruncado,
+         raiz, nosVisitados, log, false);
+}
+
+ // C (9 parâmetros) — o que guarda os campos
+public ResultadoBusca(boolean encontrou,
+                      List<No> caminho,
+                      List<List<No>> caminhosOtimos,
+                      int totalCaminhosOtimos,
+                      boolean totalTruncado,
+                      No raiz,
+                      int nosVisitados,
+                      List<String> log,
+                      boolean limiteNosAtingido) {
+    this.limiteNosAtingido = limiteNosAtingido;
+    this.encontrou = encontrou;
+    this.caminho = caminho == null ? Collections.emptyList() : List.copyOf(caminho);
+    this.caminhosOtimos = caminhosOtimos == null
+        ? Collections.emptyList()
+        : List.copyOf(caminhosOtimos);
+    this.totalCaminhosOtimos = totalCaminhosOtimos;
+    this.totalTruncado = totalTruncado;
+    this.raiz = raiz;
+    this.nosVisitados = nosVisitados;
+    this.tamanhoCaminho = this.caminho.isEmpty() ? 0 : this.caminho.size() - 1;
+    this.log = log == null ? Collections.emptyList() : List.copyOf(log);
+}
 
     public boolean isEncontrou() { return encontrou; }
     public List<No> getCaminho() { return caminho; }
     public boolean isTotalTruncado() { return totalTruncado; }
+    public boolean isLimiteNosAtingido() { return limiteNosAtingido; }
     public List<List<No>> getCaminhosOtimos() { return caminhosOtimos; }
     public int getTotalCaminhosOtimos() { return totalCaminhosOtimos; }
     public No getRaiz() { return raiz; }

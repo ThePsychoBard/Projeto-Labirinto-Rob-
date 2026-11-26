@@ -26,6 +26,15 @@ public class BuscaLargura implements AlgoritmoBusca {
 
     public static final int LIMITE_CAMINHOS = 20;
 
+    /**
+     * Teto de nós visitados (limite de visualização). Ao atingi-lo, a busca é
+     * interrompida e o resultado é marcado como parcial.
+     */
+    public static final int LIMITE_NOS = 12_000;
+
+    /** Quantos elementos da fila aparecem no log a cada iteração (o restante vira "+N"). */
+    private static final int LIMITE_FILA_LOG = 10;
+
     private final List<String> log = new ArrayList<>();
 
     @Override
@@ -82,6 +91,7 @@ public class BuscaLargura implements AlgoritmoBusca {
         List<List<No>> caminhosOtimos = new ArrayList<>();
         int totalCaminhosOtimos = 0;
         int profundidadeOtima = -1;
+        boolean limiteNosAtingido = false;
 
         log.add("=== INÍCIO DA BUSCA EM LARGURA (BFS) ===");
         log.add("Dimensão do labirinto: " + sala.getDimensao() + "x" + sala.getDimensao());
@@ -92,6 +102,13 @@ public class BuscaLargura implements AlgoritmoBusca {
         log.add("");
 
         while (!fila.isEmpty()) {
+
+             // Teto de visualização: interrompe antes que log, árvore e memória explodam
+            if (nosVisitados >= LIMITE_NOS) {
+                limiteNosAtingido = true;
+                log.add("--- Parando: limite de " + LIMITE_NOS + " nós visitados atingido ---");
+                break;
+            }
             
             // Evita que o sistema trave em tabuleiros muito abertos (ex: 8x8 vazio)
             if (profundidadeOtima >= 0) {
@@ -197,13 +214,19 @@ public class BuscaLargura implements AlgoritmoBusca {
                 && fila.stream().anyMatch(n -> n.getEstado().equals(fim));
 
         log.add("");
-        if (totalCaminhosOtimos == 0) {
+        if (totalCaminhosOtimos == 0 && limiteNosAtingido) {
+            log.add(">>> BUSCA INTERROMPIDA: limite de nós atingido antes de alcançar o destino <<<");
+            log.add("(Isso não significa que não exista solução.)");
+        } else if (totalCaminhosOtimos == 0) {
             log.add(">>> NENHUM CAMINHO ENCONTRADO <<<");
         } else {
             log.add(">>> BUSCA CONCLUÍDA <<<");
             if (totalTruncado) {
                 log.add("Caminhos ótimos encontrados: mais de " + LIMITE_CAMINHOS
                         + " (exibindo os primeiros " + LIMITE_CAMINHOS + ")");
+            } else if (limiteNosAtingido) {
+                log.add("Caminhos ótimos encontrados: pelo menos " + totalCaminhosOtimos
+                        + " (busca interrompida pelo limite de nós)");
             } else {
                 log.add("Caminhos ótimos encontrados: " + totalCaminhosOtimos);
             }
@@ -219,19 +242,24 @@ public class BuscaLargura implements AlgoritmoBusca {
             totalTruncado,
             raiz,
             nosVisitados,
-            new ArrayList<>(log)
+            new ArrayList<>(log),
+            limiteNosAtingido
         );
     }
 
     private String descreverFila(Deque<No> fila) {
         if (fila.isEmpty()) return "[]";
+        // Mostra só os primeiros elementos: o log não pode crescer de forma quadrática
         StringBuilder sb = new StringBuilder("[");
-        boolean primeiro = true;
+        int mostrados = 0;
         for (No n : fila) {
-            if (!primeiro) sb.append(", ");
+            if (mostrados == LIMITE_FILA_LOG) break;
+            if (mostrados > 0) sb.append(", ");
             sb.append(n.getEstado());
-            primeiro = false;
+            mostrados++;
         }
+        int restantes = fila.size() - mostrados;
+        if (restantes > 0) sb.append(", ... (+").append(restantes).append(")");
         sb.append("]");
         return sb.toString();
     }

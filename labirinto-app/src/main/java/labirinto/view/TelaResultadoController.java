@@ -44,6 +44,7 @@ public class TelaResultadoController {
     private static final double ESPACO_VERTICAL   = 65;
     private static final double RAIO_NORMAL       = 16;
     private static final double RAIO_SOLUCAO      = 20;
+    private static final double MAX_LADO_CANVAS = 8000;   // acima disso o JavaFX não aloca a textura
 
     @FXML private Canvas canvasLabirinto;
     @FXML private Pane painelArvore;
@@ -95,8 +96,19 @@ public class TelaResultadoController {
         legendaOutrosOtimos.setVisible(haOutrosOtimos);
         legendaOutrosOtimos.setManaged(haOutrosOtimos);
 
-        // Aviso de "sem solução"
-        if (resultado.isEncontrou()) {
+// Aviso de limite de visualização (BFS interrompida) ou de "sem solução"
+        if (resultado.isLimiteNosAtingido()) {
+            String limite = String.format("%,d", labirinto.solver.BuscaLargura.LIMITE_NOS);
+            lblAvisoSemSolucao.setText(resultado.isEncontrou()
+                ? "⚠  Limite de visualização atingido (" + limite
+                  + " nós): a lista de caminhos ótimos pode estar incompleta."
+                : "⚠  Limite de visualização atingido (" + limite
+                  + " nós): a busca foi interrompida antes de encontrar o destino. "
+                  + "Isso não significa que não haja solução; tente uma grade menor ou com mais obstáculos.");
+            lblAvisoSemSolucao.setWrapText(true);
+            lblAvisoSemSolucao.setVisible(true);
+            lblAvisoSemSolucao.setManaged(true);
+        } else if (resultado.isEncontrou()) {
             lblAvisoSemSolucao.setVisible(false);
             lblAvisoSemSolucao.setManaged(false);
         } else {
@@ -115,6 +127,9 @@ public class TelaResultadoController {
 
         /** "20", "1" ou "mais de 20 (exibindo os primeiros 20)". */
     private String descreverQuantidadeOtimos() {
+        if (resultado.isLimiteNosAtingido() && !resultado.isTotalTruncado()) {
+            return "pelo menos " + resultado.getTotalCaminhosOtimos() + " (busca interrompida)";
+        }
         if (resultado.isTotalTruncado()) {
             int exibidos = resultado.getCaminhosOtimos().size();
             return "mais de " + exibidos + " (exibindo os primeiros " + exibidos + ")";
@@ -234,6 +249,22 @@ public class TelaResultadoController {
 
         double largura = maxX + ESPACO_HORIZONTAL * 2;
         double altura  = maxY + ESPACO_VERTICAL * 2;
+
+        // Limite de visualização: um Canvas grande demais derruba a pintura da tela inteira.
+        // Acima do limite, mostra um aviso no lugar da árvore.
+        if (largura > MAX_LADO_CANVAS || altura > MAX_LADO_CANVAS) {
+            Label aviso = new Label(
+                "A árvore de busca tem " + String.format("%,d", resultado.getNosVisitados())
+                + " nós e é grande demais para ser exibida.\n\n"
+                + "O labirinto, as estatísticas e o log continuam disponíveis.\n"
+                + "Tente uma grade menor ou com mais obstáculos.");
+            aviso.setWrapText(true);
+            aviso.setMaxWidth(520);
+            aviso.setStyle("-fx-padding: 20;");
+            painelArvore.getChildren().setAll(aviso);
+            canvasArvoreAtual = null;   // os botões de zoom não fazem nada nesse caso
+            return;
+        }
 
         Canvas canvas = new Canvas(largura, altura);
         painelArvore.getChildren().setAll(canvas);
