@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="labirinto.solver.SolverTest" time="0.581" tests="14" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="26"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\temp\Labirinto Robo v4\labirinto-app\target\test-classes;C:\temp\Labirinto Robo v4\labirinto-app\target\classes;C:\Users\the_a\.m2\repository\org\openjfx\javafx-controls\21.0.4\javafx-controls-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-controls\21.0.4\javafx-controls-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-graphics\21.0.4\javafx-graphics-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-graphics\21.0.4\javafx-graphics-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-base\21.0.4\javafx-base-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-base\21.0.4\javafx-base-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-fxml\21.0.4\javafx-fxml-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-fxml\21.0.4\javafx-fxml-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\the_a\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\the_a\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\the_a\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="America/Bahia"/>
+    <property name="os.name" value="Windows 10"/>
+    <property name="java.vm.specification.version" value="26"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="BR"/>
+    <property name="sun.boot.library.path" value="C:\Program Files\Java\jdk-26.0.2.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\the_a\AppData\Local\Temp\surefire117804624531225541\surefirebooter-20261129184641053_3.jar C:\Users\the_a\AppData\Local\Temp\surefire117804624531225541 2026-11-29T18-46-39_965-jvmRun1 surefire-20261129184641053_1tmp surefire_0-20261129184641053_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\temp\Labirinto Robo v4\labirinto-app\target\test-classes;C:\temp\Labirinto Robo v4\labirinto-app\target\classes;C:\Users\the_a\.m2\repository\org\openjfx\javafx-controls\21.0.4\javafx-controls-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-controls\21.0.4\javafx-controls-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-graphics\21.0.4\javafx-graphics-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-graphics\21.0.4\javafx-graphics-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-base\21.0.4\javafx-base-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-base\21.0.4\javafx-base-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-fxml\21.0.4\javafx-fxml-21.0.4.jar;C:\Users\the_a\.m2\repository\org\openjfx\javafx-fxml\21.0.4\javafx-fxml-21.0.4-win.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.2\junit-jupiter-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.2\junit-jupiter-api-5.10.2.jar;C:\Users\the_a\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\the_a\.m2\repository\org\junit\platform\junit-platform-commons\1.10.2\junit-platform-commons-1.10.2.jar;C:\Users\the_a\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.2\junit-jupiter-params-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.2\junit-jupiter-engine-5.10.2.jar;C:\Users\the_a\.m2\repository\org\junit\platform\junit-platform-engine\1.10.2\junit-platform-engine-1.10.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\the_a"/>
+    <property name="user.language" value="pt"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="C:\Program Files\Java\jdk-26.0.2.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\temp\Labirinto Robo v4\labirinto-app"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\the_a\AppData\Local\Temp\surefire117804624531225541\surefirebooter-20261129184641053_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="26.0.2.1+1-7"/>
+    <property name="user.name" value="the_a"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="Java(TM) SE Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="Java HotSpot(TM) 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\the_a\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\the_a\AppData\Local\Temp\"/>
+    <property name="java.version" value="26.0.2.1"/>
+    <property name="user.dir" value="C:\temp\Labirinto Robo v4\labirinto-app"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Program Files\Java\jdk-26.0.2.1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;c:\Users\the_a\.vscode\extensions\vadimcn.vscode-lldb-1.12.3\bin;C:\Program Files\Java\jdk-26.0.2.1\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Common Files\Oracle\Java\java8path;C:\Program Files (x86)\Common Files\Oracle\Java\javapath;C:\Program Files (x86)\Intel\iCLS Client\;C:\Program Files\Intel\iCLS Client\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files\Intel\Intel(R) Management Engine Components\DAL;C:\Program Files (x86)\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files\Intel\Intel(R) Management Engine Components\IPT;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\Git\cmd;C:\Users\the_a\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\temp\apache-maven-3.9.16-bin\apache-maven-3.9.16\bin;C:\Program Files\WSL\;C:\Users\the_a\ffmpeg\bin;C:\Users\the_a\AppData\Local\Programs\Python\Launcher\;C:\Users\the_a\AppData\Local\Microsoft\WindowsApps;C:\Users\the_a\AppData\Local\Programs\Microsoft VS Code\bin;C:\Users\the_a\AppData\Roaming\npm;C:\MinGW\bin;C:\Users\the_a\AppData\Roaming\nvm;C:\Program Files\nodejs;C:\Users\the_a\AppData\Local\Programs\Python\Python313\Scripts;C:\Users\the_a\AppData\Local\Programs\Python\Python313;C:\Users\the_a\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;C:\Users\the_a\AppData\Local\Programs\MiKTeX\miktex\bin\x64\;c:\Users\the_a\.vscode\extensions\vscjava.vscode-java-debug-0.60.0\bundled\scripts\noConfigScripts;c:\Users\the_a\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;C:\Users\the_a\AppData\Local\Programs\Microsoft VS Code\bin\copilot-shim;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="26.0.2.1+1-7"/>
+    <property name="stdin.encoding" value="Cp1252"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="70.0"/>
+  </properties>
+  <testcase name="logComFilaTruncada" classname="labirinto.solver.SolverTest" time="0.248"/>
+  <testcase name="bfsAtingeTetoDeNos" classname="labirinto.solver.SolverTest" time="0.091"/>
+  <testcase name="dfsEAEstrelaEmGradeMaxima" classname="labirinto.solver.SolverTest" time="0.103"/>
+  <testcase name="reprodutibilidade" classname="labirinto.solver.SolverTest" time="0.006"/>
+  <testcase name="cenario3SemSolucao" classname="labirinto.solver.SolverTest" time="0.003"/>
+  <testcase name="cenario2DfsEAEstrela" classname="labirinto.solver.SolverTest" time="0.002"/>
+  <testcase name="garantiaDeOtimalidade" classname="labirinto.solver.SolverTest" time="0.002"/>
+  <testcase name="otimalidade" classname="labirinto.solver.SolverTest" time="0.006"/>
+  <testcase name="caminhoValido" classname="labirinto.solver.SolverTest" time="0.005"/>
+  <testcase name="cenario1Bfs" classname="labirinto.solver.SolverTest" time="0.001"/>
+  <testcase name="cenario1Dfs" classname="labirinto.solver.SolverTest" time="0.002"/>
+  <testcase name="cenario2Bfs" classname="labirinto.solver.SolverTest" time="0.001"/>
+  <testcase name="cenario1AEstrela" classname="labirinto.solver.SolverTest" time="0.002"/>
+  <testcase name="cenariosPequenosNaoAtingemTeto" classname="labirinto.solver.SolverTest" time="0.051"/>
+</testsuite>

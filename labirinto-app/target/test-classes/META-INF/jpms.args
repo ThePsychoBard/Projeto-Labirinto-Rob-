@@ -1,0 +1,4 @@
+--patch-module
+labirinto=_
+--add-reads
+labirinto=ALL-UNNAMED
