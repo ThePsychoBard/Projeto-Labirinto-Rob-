@@ -9,7 +9,7 @@ A proposta é levar o estudante da condição de **observador** à de **experime
 - Definição do tamanho da grade (N × N)
 - Posicionamento de obstáculos, origem e destino
 - Algoritmos disponíveis:
-  - **BFS** (Busca em Largura): caminho mais curto, com enumeração dos caminhos ótimos
+  - **BFS** (Busca em Largura): caminho mais curto, com enumeração dos caminhos ótimos (é uma variante do algoritmo tradicional)
   - **DFS** (Busca em Profundidade): encontra um caminho, sem garantia de ser o menor
   - **A\*** com heurística de distância de Manhattan: caminho ótimo guiado pela heurística
 - Visualização do caminho encontrado, da árvore de busca e de avisos sobre a execução
@@ -74,4 +74,4 @@ mvn test
 
 ## Como citar
 
-OLIVEIRA, Thiago Souza. **Labirinto do Robô**: resolva labirintos com algoritmos de busca. [S. l.]: GitHub, 2026. Disponível em: https://github.com/ThePsychoBard/Projeto-Labirinto-Rob-. Acesso em: 4 dez. 2026.
+OLIVEIRA, Thiago Souza. **Labirinto do Robô**: resolva labirintos com algoritmos de busca. [S. l.]: GitHub, 2026. Disponível em: https://github.com/ThePsychoBard/Projeto-Labirinto-Rob-. Acesso em: dd mm. aa.
