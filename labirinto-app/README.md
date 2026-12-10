@@ -64,6 +64,7 @@ O Maven baixa o JavaFX automaticamente, sem necessidade de configurar o *module-
 ## Testes
 
 ```bash
+cd "C:\caminho até ->\labirinto-app"
 cd "C:\temp\Labirinto Robo v4\labirinto-app"
 mvn test
 ```
